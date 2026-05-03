@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo App</title>
+    <style>
+        :root {
+    /* Темная тема (по умолчанию) */
+    --bg-color: #171823;
+    --card-bg: #25273d;
+    --text-color: #c8cbe7;
+    --border-color: #393a4b;
+    --input-placeholder: #767992;
+}
+
+body.light-theme {
+    /* Светлая тема */
+    --bg-color: #fafafa;
+    --card-bg: #ffffff;
+    --text-color: #494c6b;
+    --border-color: #e3e4f1;
+    --input-placeholder: #9495a5;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: linear-gradient(135deg, #8c1eff, #d000ff); /* Фиолетовый градиент сверху */
+    background-repeat: no-repeat;
+    background-size: 100% 300px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 70px;
+    transition: background-color 0.3s ease;
+}
+
+.wrapper { width: 540px; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    color: white;
+    letter-spacing: 15px;
+}
+
+.input-container, .todo-card {
+    background-color: var(--card-bg);
+    border-radius: 5px;
+    box-shadow: 0 35px 50px rgba(0,0,0,0.2);
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+input {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 18px;
+    width: 100%;
+    outline: none;
+}
+
+.circle {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+li {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+.todo-footer {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--input-placeholder);
+    font-size: 14px;
+}
+
+.icon-button { background: none; border: none; cursor: pointer; }
+    </style>    
+    
+</head>
+<body class="dark-theme"> <div class="wrapper">
+        <header>
+            <h1>TODO</h1>
+            <button id="theme-toggle" class="icon-button">
+                <img src="https://img.icons8.com/ios-glyphs/30/ffffff/sun--v1.png" id="theme-icon" alt="theme icon">
+            </button>
+        </header>
+
+        <div class="input-container">
+            <div class="circle"></div>
+            <input type="text" id="todo-input" placeholder="Create a new todo...">
+        </div>
+
+        <div class="todo-card">
+            <ul id="todo-list">
+                </ul>
+            <div class="todo-footer">
+                <span id="items-count">0 items left</span>
+                <div class="filters">
+                    <button class="active">All</button>
+                    <button>Active</button>
+                    <button>Completed</button>
+                </div>
+                <button id="clear-completed">Clear Completed</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
